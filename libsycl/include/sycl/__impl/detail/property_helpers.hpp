@@ -47,6 +47,7 @@ enum class ObjectKind : std::uint32_t {
   Queue = 1u << 0,
   Context = 1u << 1,
   USMAllocator = 1u << 2,
+  LocalAccessor = 1u << 3,
 };
 
 inline constexpr std::uint32_t toMask(ObjectKind Kind) {
