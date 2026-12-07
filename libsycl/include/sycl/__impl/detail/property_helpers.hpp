@@ -41,6 +41,8 @@ class usm_allocator;
 
 namespace detail {
 
+template <typename DataT, int Dimensions> class LocalAccessorBase;
+
 /// Kinds of SYCL classes that accept a property_list. An enumerator is added
 /// here when such a class is implemented.
 enum class ObjectKind : std::uint32_t {
@@ -72,6 +74,11 @@ template <> struct ObjectKindOf<context> {
 template <typename T, usm::alloc AllocKind, std::size_t Alignment>
 struct ObjectKindOf<usm_allocator<T, AllocKind, Alignment>> {
   static constexpr ObjectKind value = ObjectKind::USMAllocator;
+};
+
+template <typename DataT, int Dimensions>
+struct ObjectKindOf<LocalAccessorBase<DataT, Dimensions>> {
+  static constexpr ObjectKind value = ObjectKind::LocalAccessor;
 };
 
 /// Tags a property as applicable to \c ObjT, used by sycl::is_property_of.
